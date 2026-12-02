@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restian Zulfikri — Portofolio Konten Kreator & Editor Video</title>
+    
+    <!-- Google Font: Inter untuk estetika Swiss Design yang bersih dan kokoh -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS untuk tata letak modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons untuk ikonografi minimalis khas Apple -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: '#111111',
+                        accent: '#2563EB', // Blue Accent khas Apple
+                        bgSecondary: '#F8F8F8',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Desain Kursor Kustom "Liquid Glass" Khusus Perangkat Mouse/Desktop */
+        @media (pointer: fine) {
+            body, a, button, select, input, textarea, .project-filter-btn {
+                cursor: none !important;
+            }
+            #liquid-glass-cursor {
+                background: rgba(255, 255, 255, 0.15);
+                border: 1px solid rgba(0, 0, 0, 0.12);
+                box-shadow: 
+                    0 8px 32px rgba(0, 0, 0, 0.08), 
+                    inset 0 1px 3px rgba(255, 255, 255, 0.6),
+                    inset 0 -1px 3px rgba(0, 0, 0, 0.04);
+                backdrop-filter: blur(8px) saturate(140%);
+                -webkit-backdrop-filter: blur(8px) saturate(140%);
+                transform-origin: center center;
+                will-change: transform;
+                transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s, border-color 0.3s, box-shadow 0.3s, opacity 0.2s;
+            }
+            html.dark #liquid-glass-cursor {
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                box-shadow: 
+                    0 8px 32px rgba(0, 0, 0, 0.4), 
+                    inset 0 1px 3px rgba(255, 255, 255, 0.3);
+            }
+            /* Efek hisap magnetik kursor saat menyentuh tombol */
+            .liquid-glass-hover {
+                width: 72px !important;
+                height: 72px !important;
+                background: rgba(37, 99, 235, 0.06) !important;
+                border-color: rgba(37, 99, 235, 0.35) !important;
+                box-shadow: 
+                    0 16px 36px rgba(37, 99, 235, 0.15), 
+                    inset 0 2px 6px rgba(255, 255, 255, 0.8),
+                    inset 0 -2px 6px rgba(37, 99, 235, 0.05) !important;
+            }
+        }
+
+        /* Menghilangkan scrollbar default untuk keselarasan visual */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFFFF;
+        }
+        html.dark ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E5E7EB;
+            border-radius: 999px;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #262626;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D1D5DB;
+        }
+        html.dark ::-webkit-scrollbar-thumb:hover {
+            background: #404040;
+        }
+
+        /* Latar belakang grid minimalis */
+        .grid-bg {
+            background-image: radial-gradient(#E5E7EB 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        html.dark .grid-bg {
+            background-image: radial-gradient(#262626 1px, transparent 1px);
+        }
+
+        /* Transisi reveal saat digulir */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animasi mengambang untuk badge di sekeliling foto */
+        @keyframes float-slow-1 {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes float-slow-2 {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(10px); }
+        }
+        @keyframes float-slow-3 {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            50% { transform: translateX(6px) translateY(-6px); }
+        }
+        .animate-float-1 { animation: float-slow-1 5s ease-in-out infinite; }
+        .animate-float-2 { animation: float-slow-2 6s ease-in-out infinite; }
+        .animate-float-3 { animation: float-slow-3 5.5s ease-in-out infinite; }
+
+        /* Animasi RGB 2 Detik pada Nama */
+        @keyframes rgb-cycle {
+            0%, 100% {
+                color: #EF4444;
+                text-shadow: 0 0 20px rgba(239, 68, 68, 0.25);
+            }
+            33% {
+                color: #22C55E;
+                text-shadow: 0 0 20px rgba(34, 197, 94, 0.25);
+            }
+            66% {
+                color: #3B82F6;
+                text-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
+            }
+        }
+        .rgb-name {
+            animation: rgb-cycle 2s ease-in-out infinite;
+        }
+
+        /* Animasi Lingkaran Menyebar (View Transition API) untuk Mode Malam/Terang */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#0A0A0A] text-brand dark:text-neutral-100 font-sans antialiased selection:bg-accent/10 selection:text-accent relative overflow-x-hidden transition-colors duration-300">
+
+    <!-- Elemen Kursor Kustom Liquid Glass -->
+    <div id="liquid-glass-cursor" class="fixed top-0 left-0 pointer-events-none z-[9999] opacity-0 w-10 h-10 rounded-full">
+        <!-- Titik refleksi spekular kaca (titik kilau 3D) -->
+        <div class="absolute top-2 left-2.5 w-2 h-1.5 bg-white/60 rounded-full blur-[0.5px] transform -rotate-12"></div>
+    </div>
+
+    <!-- Header / Navigasi -->
+    <header id="navbar" class="fixed top-0 left-0 w-full h-20 z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto h-full px-6 md:px-12 flex items-center justify-between">
+            <a href="#home" class="text-lg font-bold tracking-tight hover:opacity-80 transition-opacity flex items-center gap-2">
+                <span class="w-2.5 h-2.5 bg-accent rounded-full animate-pulse-slow"></span>
+                <span>RESTIAN ZULFIKRI</span>
+            </a>
+
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
+                <a href="#home" data-i18n="nav_home" class="hover:text-accent transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-accent hover:after:w-full after:transition-all after:duration-300">Beranda</a>
+                <a href="#about" data-i18n="nav_about" class="hover:text-accent transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-accent hover:after:w-full after:transition-all after:duration-300">Tentang</a>
+                <a href="#projects" data-i18n="nav_projects" class="hover:text-accent transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-accent hover:after:w-full after:transition-all after:duration-300">Karya</a>
+                <a href="#timeline" data-i18n="nav_timeline" class="hover:text-accent transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-accent hover:after:w-full after:transition-all after:duration-300">Perjalanan</a>
+                <a href="#skills" data-i18n="nav_skills" class="hover:text-accent transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-accent hover:after:w-full after:transition-all after:duration-300">Daily Tools</a>
+                <a href="#contact" data-i18n="nav_contact" class="hover:text-accent transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-accent hover:after:w-full after:transition-all after:duration-300">Kontak</a>
+                
+                <!-- Grup Kontrol: Mode Malam & Pilihan Bahasa (ID / EN) -->
+                <div class="flex items-center gap-2 pl-2 border-l border-neutral-200 dark:border-neutral-800">
+                    <!-- Tombol Toggle Mode Malam (Desktop) -->
+                    <button id="theme-toggle-desktop" onclick="toggleDarkMode(event)" class="p-2.5 rounded-full bg-neutral-100 dark:bg-neutral-800/80 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-200 dark:hover:bg-neutral-700 border border-neutral-200/80 dark:border-neutral-700 transition-all duration-300 flex items-center justify-center relative overflow-hidden" aria-label="Ganti Tema Mode Malam">
+                        <i data-lucide="moon" class="w-4 h-4 dark:hidden transition-transform duration-300"></i>
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-yellow-400 transition-transform duration-300"></i>
+                    </button>
+
+                    <!-- Tombol Toggle Bahasa ID / EN (Desktop) -->
+                    <button id="lang-toggle-desktop" onclick="toggleLanguage()" class="px-3 py-2 rounded-full bg-neutral-100 dark:bg-neutral-800/80 text-xs font-bold tracking-wider text-neutral-700 dark:text-neutral-200 hover:bg-neutral-200 dark:hover:bg-neutral-700 border border-neutral-200/80 dark:border-neutral-700 transition-all duration-300 flex items-center gap-1.5" aria-label="Ganti Bahasa">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 text-accent"></i>
+                        <span id="lang-label-desktop">ID</span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Kontrol Seluler (Toggle Mode Malam + Bahasa + Mobile Hamburger) -->
+            <div class="flex items-center gap-2 md:hidden">
+                <button id="theme-toggle-mobile" onclick="toggleDarkMode(event)" class="p-2 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 border border-neutral-200/80 dark:border-neutral-700 transition-colors" aria-label="Ganti Tema Mode Malam">
+                    <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-yellow-400"></i>
+                </button>
+                <button id="lang-toggle-mobile" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-xs font-bold text-neutral-700 dark:text-neutral-200 border border-neutral-200/80 dark:border-neutral-700 transition-colors flex items-center gap-1" aria-label="Ganti Bahasa">
+                    <i data-lucide="globe" class="w-3.5 h-3.5 text-accent"></i>
+                    <span id="lang-label-mobile">ID</span>
+                </button>
+                <button id="mobile-menu-btn" class="p-2 text-brand dark:text-neutral-100" aria-label="Buka Menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel Drawer Seluler -->
+        <div id="mobile-drawer" class="fixed top-20 left-0 w-full bg-white dark:bg-[#111111] border-b border-neutral-100 dark:border-neutral-800 py-6 px-8 flex flex-col gap-5 shadow-lg hidden md:hidden z-40">
+            <a href="#home" data-i18n="nav_home" class="mobile-nav-link text-base font-semibold py-2 border-b border-neutral-50 dark:border-neutral-800">Beranda</a>
+            <a href="#about" data-i18n="nav_about_full" class="mobile-nav-link text-base font-semibold py-2 border-b border-neutral-50 dark:border-neutral-800">Tentang Saya</a>
+            <a href="#projects" data-i18n="nav_projects_full" class="mobile-nav-link text-base font-semibold py-2 border-b border-neutral-50 dark:border-neutral-800">Karya Kreatif</a>
+            <a href="#timeline" data-i18n="nav_timeline_full" class="mobile-nav-link text-base font-semibold py-2 border-b border-neutral-50 dark:border-neutral-800">Riwayat Perjalanan</a>
+            <a href="#skills" data-i18n="nav_skills" class="mobile-nav-link text-base font-semibold py-2 border-b border-neutral-50 dark:border-neutral-800">Daily Tools</a>
+            <a href="#contact" data-i18n="nav_contact_full" class="mobile-nav-link text-base font-semibold py-2">Kontak Kolaborasi</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen grid-bg flex items-center justify-center pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+            
+            <!-- Sisi Kiri: Sapaan & Narasi Headline -->
+            <div class="lg:col-span-7 flex flex-col items-start gap-8 z-10">
+                <div class="reveal reveal-visible inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neutral-200/80 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-xs font-semibold tracking-wide text-neutral-500 dark:text-neutral-400">
+                    <span class="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse"></span>
+                    <span data-i18n="hero_badge">Produksi Video & Konten Kreator</span>
+                </div>
+                
+                <h1 class="reveal reveal-visible text-[38px] sm:text-[52px] md:text-[68px] lg:text-[76px] font-extrabold tracking-tighter leading-[1.1] text-brand dark:text-white">
+                    <span data-i18n="hero_greeting">Halo, saya</span> <span class="rgb-name">Restian</span>.<br>
+                    Content Creator & Mobile Video Editor.
+                </h1>
+                
+                <p data-i18n="hero_desc" class="reveal reveal-visible text-base sm:text-lg text-neutral-500 dark:text-neutral-400 leading-relaxed max-w-xl font-light">
+                    Saya dapat membuat karya visual bernilai estetika tinggi dengan elemen yang cocok. Gabungan asik antara logika terstruktur mekatronika dan kreativitas tanpa batas, modal smartphone saja!
+                </p>
+                
+                <div class="reveal reveal-visible flex flex-wrap gap-4 pt-2">
+                    <a href="#projects" class="px-7 py-4 rounded-full bg-brand dark:bg-white text-white dark:text-brand text-sm font-semibold hover:bg-accent dark:hover:bg-accent dark:hover:text-white transition-all duration-300 shadow-sm flex items-center gap-2">
+                        <span data-i18n="hero_cta_work">Lihat Karya</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#contact" data-i18n="hero_cta_contact" class="px-7 py-4 rounded-full border border-neutral-200 dark:border-neutral-800 text-brand dark:text-neutral-200 text-sm font-semibold bg-white dark:bg-neutral-900 hover:bg-neutral-50 dark:hover:bg-neutral-800 hover:border-brand dark:hover:border-neutral-600 transition-all duration-300">
+                        Kontak Saya
+                    </a>
+                </div>
+            </div>
+
+            <!-- Sisi Kanan: Video Perkenalan dengan 6 Ikon Platform Mengambang -->
+            <div class="lg:col-span-5 flex justify-center items-center z-10">
+                <div class="relative w-full max-w-[340px]">
+                    
+                    <!-- Bingkai Parallax Utama untuk Video -->
+                    <div id="parallax-frame" class="relative w-full aspect-[9/14] rounded-[40px] overflow-hidden bg-neutral-100 dark:bg-neutral-900 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.15)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)] border border-neutral-200/80 dark:border-neutral-800 transition-transform duration-300 ease-out z-10">
+                        <video
+                            class="w-full h-full object-cover select-none"
+                            autoplay
+                            muted
+                            loop
+                            playsinline
+                            ontimeupdate="if(this.currentTime >= 30){this.currentTime = 0; this.play();}">
+                            <source src="bahan/assets/videos/perkenalan1.mp4" type="video/mp4">
+                        </video>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+                    </div>
+
+                    <!-- 1. TikTok Badge (Kiri Atas) -->
+                    <div class="absolute top-[-25px] left-[-25px] w-12 h-12 rounded-full bg-black shadow-lg flex items-center justify-center border border-neutral-800 z-20 animate-float-1">
+                        <img
+                            src="bahan/assets/images/tt.png"
+                            alt="TikTok Profile"
+                            class="w-full h-full rounded-full object-cover"
+                            onerror="this.src='https://placehold.co/48x48/000000/FFFFFF?text=TT'">
+                    </div>
+
+                    <!-- 2. Instagram Badge (Kanan Atas) -->
+                    <div class="absolute top-[10px] right-[-30px] w-12 h-12 rounded-full bg-white dark:bg-neutral-900 shadow-lg flex items-center justify-center border border-neutral-150 dark:border-neutral-800 z-20 animate-float-2">
+                        <img src="bahan/assets/images/instagram.jfif" alt="Instagram" class="w-12 h-12 rounded-full object-contain" onerror="this.src='https://placehold.co/48x48/E1306C/FFFFFF?text=IG'">
+                    </div>
+
+                    <!-- 3. CapCut Badge (Kiri Tengah) -->
+                    <div class="absolute top-[40%] left-[-45px] w-12 h-12 rounded-full bg-white dark:bg-neutral-900 shadow-lg flex items-center justify-center border border-neutral-150 dark:border-neutral-800 z-20 animate-float-3">
+                        <img src="bahan/assets/images/capcut.png"
+                            alt="CapCut"
+                            class="w-10 h-10 object-contain"
+                            onerror="this.src='https://placehold.co/40x40/111111/FFFFFF?text=CC'">
+                    </div>
+
+                    <!-- 4. Pinterest Badge (Kiri Bawah) -->
+                    <div class="absolute bottom-[15%] left-[-35px] w-12 h-12 rounded-full bg-white dark:bg-neutral-900 shadow-lg flex items-center justify-center border border-neutral-150 dark:border-neutral-800 z-20 animate-float-1">
+                        <img
+                            src="bahan/assets/images/pinterest-icon.png"
+                            alt="Pinterest"
+                            class="w-8 h-8 object-contain"
+                            onerror="this.src='https://placehold.co/32x32/E60023/FFFFFF?text=P'">
+                    </div>
+                    
+                    <!-- 5. Canva Badge (Kanan Tengah) -->
+                    <div class="absolute top-[35%] right-[-40px] w-12 h-12 rounded-full bg-white dark:bg-neutral-900 shadow-lg flex items-center justify-center border border-neutral-150 dark:border-neutral-800 z-20 animate-float-2">
+                        <img
+                            src="bahan/assets/images/canva.png"
+                            alt="Canva"
+                            class="w-10 h-10 object-contain"
+                            onerror="this.src='https://placehold.co/40x40/00C4CC/FFFFFF?text=Cv'">
+                    </div>
+
+                    <!-- 6. Alight Motion Badge (Kanan Bawah) -->
+                    <div class="absolute bottom-[-10px] right-[-10px] w-12 h-12 rounded-full bg-white dark:bg-neutral-900 shadow-lg flex items-center justify-center border border-neutral-150 dark:border-neutral-800 z-20 animate-float-3">
+                        <img
+                            src="bahan/assets/images/alight.jfif"
+                            alt="Alight Motion"
+                            class="w-8 h-8 rounded-full object-contain"
+                            onerror="this.src='https://placehold.co/32x32/1E293B/FFFFFF?text=AM'">
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Statistik Section -->
+    <section class="py-16 border-y border-neutral-100 dark:border-neutral-800/80 bg-[#F8F8F8] dark:bg-[#111111] transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+            
+            <div class="flex flex-col items-center md:items-start text-center md:text-left reveal">
+                <div class="flex items-baseline">
+                    <span class="text-4xl md:text-5xl font-extrabold text-brand dark:text-white tracking-tighter animate-num" data-target="10">0</span>
+                    <span class="text-2xl font-bold text-accent">+</span>
+                </div>
+                <span data-i18n="stat_projects" class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mt-2">Proyek Selesai</span>
+            </div>
+
+            <div class="flex flex-col items-center md:items-start text-center md:text-left reveal">
+                <div class="flex items-baseline">
+                    <span class="text-4xl md:text-5xl font-extrabold text-brand dark:text-white tracking-tighter animate-num" data-target="100">0</span>
+                    <span class="text-xl font-bold text-accent">K+</span>
+                </div>
+                <span data-i18n="stat_views" class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mt-2">Total Penonton</span>
+            </div>
+
+            <div class="flex flex-col items-center md:items-start text-center md:text-left reveal">
+                <div class="flex items-baseline">
+                    <span class="text-4xl md:text-5xl font-extrabold text-brand dark:text-white tracking-tighter animate-num" data-target="1">0</span>
+                    <span class="text-2xl font-bold text-accent">+</span>
+                </div>
+                <span data-i18n="stat_exp" class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mt-2">Tahun Pengalaman</span>
+            </div>
+
+            <div class="flex flex-col items-center md:items-start text-center md:text-left reveal">
+                <div class="flex items-baseline">
+                    <span class="text-4xl md:text-5xl font-extrabold text-brand dark:text-white tracking-tighter animate-num" data-target="1">0</span>
+                    <span class="text-xs font-bold text-accent ml-1">ST</span>
+                </div>
+                <span data-i18n="stat_award" class="text-xs font-semibold uppercase tracking-widest text-neutral-400 mt-2">Juara 1 Vlog Nasional</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Tentang Saya Section -->
+    <section id="about" class="py-28 md:py-36 bg-[#FAFAFA] dark:bg-[#0E0E0E] border-b border-neutral-100 dark:border-neutral-800/80 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-6 md:px-12 text-center flex flex-col items-center gap-10 reveal">
+            
+            <div>
+                <p data-i18n="about_eyebrow" class="text-xs font-bold tracking-widest text-accent uppercase mb-3">TENTANG SAYA</p>
+                <h2 data-i18n="about_title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-brand dark:text-white max-w-2xl mx-auto">
+                    Mengintegrasikan Presisi Mekatronika dengan Estetika Visual Multimedia
+                </h2>
+            </div>
+
+            <div class="flex flex-col gap-6 text-neutral-600 dark:text-neutral-400 font-light leading-relaxed text-sm sm:text-base text-justify sm:text-center max-w-3xl">
+                <p data-i18n="about_p1">
+                    Saya adalah lulusan dari <strong class="font-semibold text-brand dark:text-white">SMK Negeri 7 Semarang (STEMBA)</strong> jurusan Teknik Mekatronika. Latar belakang pendidikan ini membekali saya dengan pola pikir logis-analitis yang kuat, pemahaman sistem terstruktur, serta kedisiplinan tingkat tinggi.
+                </p>
+                <p data-i18n="about_p2">
+                    Namun, minat terbesar saya tertanam kuat pada bidang <strong class="font-semibold text-brand dark:text-white">Content Creation, Mobile Videography, dan Video Editing</strong>. Memanfaatkan ekosistem aplikasi seluler seperti <strong class="font-semibold text-brand dark:text-white">CapCut</strong>, saya mendedikasikan keahlian saya untuk mengonversi gagasan kreatif menjadi konten vertikal yang berdurasi singkat, memikat, dan memiliki retensi audiens yang optimal.
+                </p>
+                <p data-i18n="about_p3">
+                    Saya senantiasa mengikuti pergerakan tren digital secara aktif, menyusun rancangan konsep naskah yang matang, serta mengeksplorasi sudut pengambilan gambar yang unik demi menghasilkan karya visual berkualitas tinggi yang berdampak luas.
+                </p>
+                <p data-i18n="about_p4">
+                    Saat ini, saya tengah menempuh pendidikan tinggi di <strong class="font-semibold text-brand dark:text-white">Universitas Terbuka</strong> pada jurusan <strong class="font-semibold text-brand dark:text-white">Ilmu Komunikasi</strong>. Studi ini semakin memperdalam pemahaman saya mengenai teori komunikasi massa, psikologi audiens, dan strategi penyampaian pesan yang efektif, sehingga setiap karya visual yang saya ciptakan tidak hanya menarik secara estetika, tetapi juga mampu menjangkau serta membangun koneksi yang kuat dengan audiens.
+                </p>
+            </div>
+
+            <!-- 3 Karakteristik Utama -->
+            <div class="flex flex-wrap justify-center gap-6 pt-6 border-t border-neutral-200/60 dark:border-neutral-800 w-full max-w-xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                    </div>
+                    <span data-i18n="trait_fast" class="text-xs font-semibold text-brand dark:text-neutral-200 uppercase tracking-wider">Cepat Belajar</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                    </div>
+                    <span data-i18n="trait_detail" class="text-xs font-semibold text-brand dark:text-neutral-200 uppercase tracking-wider">Sangat Detail</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                    </div>
+                    <span data-i18n="trait_collab" class="text-xs font-semibold text-brand dark:text-neutral-200 uppercase tracking-wider">Kolaboratif</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Galeri Karya Kreatif Terpilih (3 Kolom Video Vertikal Reels 9:16 + 3 Baris Video Landscape 16:9) -->
+    <section id="projects" class="py-28 md:py-36 bg-white dark:bg-[#0A0A0A] transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 reveal">
+                <div>
+                    <p data-i18n="projects_eyebrow" class="text-xs font-bold tracking-widest text-accent uppercase mb-3">PORTOFOLIO PILIHAN</p>
+                    <h2 data-i18n="projects_title" class="text-3xl md:text-5xl font-extrabold tracking-tighter text-brand dark:text-white">
+                        Koleksi Karya Kreatif Terpilih
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                    <button onclick="filterProjects('all')" data-i18n="filter_all" class="project-filter-btn px-5 py-2.5 rounded-full bg-brand dark:bg-white text-white dark:text-brand border border-brand dark:border-white transition-all duration-300">Semua</button>
+                    <button onclick="filterProjects('vlog')" data-i18n="filter_vlog" class="project-filter-btn px-5 py-2.5 rounded-full bg-white dark:bg-neutral-900 text-neutral-500 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800 hover:border-brand dark:hover:border-neutral-600 transition-all duration-300">Vlog Kampus</button>
+                    <button onclick="filterProjects('promosi')" data-i18n="filter_promo" class="project-filter-btn px-5 py-2.5 rounded-full bg-white dark:bg-neutral-900 text-neutral-500 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800 hover:border-brand dark:hover:border-neutral-600 transition-all duration-300">Edukasi & Promosi</button>
+                </div>
+            </div>
+
+            <!-- Grid Galeri Proyek (3 Kolom Format Reels 9:16) -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 max-w-7xl mx-auto gap-8 transition-all duration-500 mb-24">
+                
+                <!-- Proyek 1: Reel 1 -->
+                <div class="project-card reveal bg-white dark:bg-[#141414] rounded-3xl overflow-hidden border border-neutral-200/60 dark:border-neutral-800 shadow-sm hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="vlog">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[9/16] bg-neutral-900">
+                            <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-yellow-500 text-white text-[10px] font-bold rounded-full tracking-wider uppercase">REEL 1</span>
+                            <video class="w-full h-full object-contain" poster="" muted playsinline loop autoplay ontimeupdate="if(this.currentTime >= 30) {this.currentTime = 0;}">
+                                <source src="bahan/assets/videos/kamera1.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="p-6">
+                            <span data-i18n="p1_cat" class="text-xs font-mono text-accent uppercase tracking-widest">Pembahasan Kamera Smartphone</span>
+                            <h3 data-i18n="p1_title" class="text-lg font-bold text-brand dark:text-white mt-1.5 leading-snug">Anti-Banding pada Kamera</h3>
+                            <p data-i18n="p1_desc" class="text-neutral-500 dark:text-neutral-400 text-xs mt-2 font-light leading-relaxed">Membahas mengenai solusi cahaya berkedip pada kamera smartphone dengan detail.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex flex-wrap gap-2 items-center">
+                        <span class="px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-[10px] text-neutral-600 dark:text-neutral-300 font-medium">Teknologi</span>
+                        <span class="px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-[10px] text-neutral-600 dark:text-neutral-300 font-medium">Kamera</span>
+                        <button onclick="openModalByKey('p1')" class="text-xs font-bold text-accent hover:underline flex items-center gap-1 ml-auto">
+                            <span data-i18n="btn_detail">Detail</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Proyek 2: Reel 2 -->
+                <div class="project-card reveal bg-white dark:bg-[#141414] rounded-3xl overflow-hidden border border-neutral-200/60 dark:border-neutral-800 shadow-sm hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="vlog">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[9/16] bg-neutral-900">
+                            <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-blue-600 text-white text-[10px] font-bold rounded-full tracking-wider uppercase">REEL 2</span>
+                            <video class="w-full h-full object-cover" poster="" muted playsinline loop autoplay ontimeupdate="if(this.currentTime >= 30) {this.currentTime = 0;}">
+                                <source src="bahan/assets/videos/ekstra1.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="p-6">
+                            <span data-i18n="p2_cat" class="text-xs font-mono text-accent uppercase tracking-widest">Kategori: Edukasi & B-Roll</span>
+                            <h3 data-i18n="p2_title" class="text-lg font-bold text-brand dark:text-white mt-1.5 leading-snug">Kegiatan Ekstrakurikuler</h3>
+                            <p data-i18n="p2_desc" class="text-neutral-500 dark:text-neutral-400 text-xs mt-2 font-light leading-relaxed">Membuat konten dengan B-Roll yang didapat dari sumber eksternal.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex flex-wrap gap-2 items-center">
+                        <span class="px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-[10px] text-neutral-600 dark:text-neutral-300 font-medium">Edukasi</span>
+                        <span class="px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-[10px] text-neutral-600 dark:text-neutral-300 font-medium">60 Detik</span>
+                        <button onclick="openModalByKey('p2')" class="text-xs font-bold text-accent hover:underline flex items-center gap-1 ml-auto">
+                            <span data-i18n="btn_detail">Detail</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Proyek 3: Reel 3 -->
+                <div class="project-card reveal bg-white dark:bg-[#141414] rounded-3xl overflow-hidden border border-neutral-200/60 dark:border-neutral-800 shadow-sm hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col justify-between" data-category="promosi">
+                    <div>
+                        <div class="relative overflow-hidden aspect-[9/16] bg-neutral-900">
+                            <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-purple-600 text-white text-[10px] font-bold rounded-full tracking-wider uppercase">REEL 3</span>
+                            <video class="w-full h-full object-cover" poster="" muted playsinline loop autoplay ontimeupdate="if(this.currentTime >= 30) {this.currentTime = 0;}">
+                                <source src="bahan/assets/videos/stekom1.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="p-6">
+                            <span data-i18n="p3_cat" class="text-xs font-mono text-accent uppercase tracking-widest">Vlog Harian</span>
+                            <h3 data-i18n="p3_title" class="text-lg font-bold text-brand dark:text-white mt-1.5 leading-snug">Kunjungan Universitas Stekom</h3>
+                            <p data-i18n="p3_desc" class="text-neutral-500 dark:text-neutral-400 text-xs mt-2 font-light leading-relaxed">Membuat video vlog aktivitas keseharian saat berada di Universitas Stekom bernuansa senang.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex flex-wrap gap-2 items-center">
+                        <span class="px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-[10px] text-neutral-600 dark:text-neutral-300 font-medium">Vlog</span>
+                        <span class="px-2.5 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-[10px] text-neutral-600 dark:text-neutral-300 font-medium">Happy</span>
+                        <button onclick="openModalByKey('p3')" class="text-xs font-bold text-accent hover:underline flex items-center gap-1 ml-auto">
+                            <span data-i18n="btn_detail">Detail</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Subheading: Format Landscape 16:9 -->
+            <div class="max-w-4xl mx-auto mb-12 reveal">
+                <h3 class="text-lg font-bold text-brand dark:text-white flex items-center gap-2">
+                    <i data-lucide="tv" class="w-5 h-5 text-accent"></i>
+                    <span data-i18n="landscape_heading">Video Format Landscape (Cinematic / YouTube 16:9)</span>
+                </h3>
+            </div>
+
+            <!-- Grid Baru: 1 Kolom Penuh (Setiap Video Mengambil 1 Baris Utuh, 16:9 Tanpa Terpotong) -->
+            <div id="projects-landscape-grid" class="flex flex-col gap-16 max-w-4xl mx-auto transition-all duration-500">
+                
+                <!-- Proyek 4: Landscape Cinematic 1 (Full Width) -->
+                <div class="project-card reveal bg-white dark:bg-[#141414] rounded-[32px] overflow-hidden border border-neutral-200/60 dark:border-neutral-800 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col" data-category="promosi">
+                    <!-- Wadah Video Rasio Asli 16:9 Penuh -->
+                    <div class="relative overflow-hidden aspect-[16/9] w-full bg-black">
+                        <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-blue-600 text-white text-[10px] font-bold rounded-full tracking-wider uppercase">Vlog Landscape</span>
+                        <video class="w-full h-full object-cover" 
+                            poster="" 
+                            controls
+                            playsinline 
+                            ontimeupdate="if(this.currentTime >= 30) {this.currentTime = 0; this.play();}">
+                            <source src="bahan/assets/videos/udinus.mp4" type="video/mp4">
+                            <source src="https://assets.mixkit.co/videos/preview/mixkit-forest-stream-in-the-sunlight-529-large.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <!-- Deskripsi Berada Tepat di Bawah Video -->
+                    <div class="p-8">
+                        <span data-i18n="p4_cat" class="text-xs font-mono text-accent uppercase tracking-widest">PENGENALAN KAMPUS</span>
+                        <h3 data-i18n="p4_title" class="text-2xl font-bold text-brand dark:text-white mt-2 leading-snug">Lomba Vlog DINUSFEST</h3>
+                        <p data-i18n="p4_desc" class="text-neutral-500 dark:text-neutral-400 text-sm mt-3 font-light leading-relaxed">
+                            Pembuatan video pengenalan Vlog di lingkungan Universitas Dian Nuswantoro dengan style pembawaan video yang menyenangkan dan ramah.
+                        </p>
+                        <!-- Kaki Kartu (Tags & Tombol Aksi) -->
+                        <div class="mt-6 pt-6 border-t border-neutral-100 dark:border-neutral-800 flex flex-wrap gap-4 items-center justify-between">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-xs text-neutral-600 dark:text-neutral-300 font-medium">Profil</span>
+                                <span class="px-3 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-xs text-neutral-600 dark:text-neutral-300 font-medium">Narasi</span>
+                                <span class="px-3 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-xs text-neutral-600 dark:text-neutral-300 font-medium">16:9 Full</span>
+                            </div>
+                            <button onclick="openModalByKey('p4')" class="text-xs font-bold text-accent hover:underline flex items-center gap-1">
+                                <span data-i18n="btn_detail_full">Detail Selengkapnya</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyek 5: Landscape Cinematic 2 (Full Width) -->
+                <div class="project-card reveal bg-white dark:bg-[#141414] rounded-[32px] overflow-hidden border border-neutral-200/60 dark:border-neutral-800 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col" data-category="vlog">
+                    <!-- Wadah Video Rasio Asli 16:9 Penuh -->
+                    <div class="relative overflow-hidden aspect-[16/9] w-full bg-black">
+                        <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-emerald-600 text-white text-[10px] font-bold rounded-full tracking-wider uppercase">Dramatic Cinematic</span>
+                        <video class="w-full h-full object-cover" 
+                            poster="" 
+                            controls
+                            playsinline 
+                            ontimeupdate="if(this.currentTime >= 30) {this.currentTime = 0; this.play();}">
+                            <source src="bahan/assets/videos/perpisahan.mp4" type="video/mp4">
+                            <source src="https://assets.mixkit.co/videos/preview/mixkit-sunset-over-a-lake-landscape-43184-large.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <!-- Deskripsi Berada Tepat di Bawah Video -->
+                    <div class="p-8">
+                        <span data-i18n="p5_cat" class="text-xs font-mono text-accent uppercase tracking-widest">Dokumenter Mini</span>
+                        <h3 data-i18n="p5_title" class="text-2xl font-bold text-brand dark:text-white mt-2 leading-snug">Perpisahan Sekolah Kelulusan</h3>
+                        <p data-i18n="p5_desc" class="text-neutral-500 dark:text-neutral-400 text-sm mt-3 font-light leading-relaxed">
+                            Sebuah narasi visual perjalanan selama menempuh pendidikan di SMK Negeri 7 Semarang selama 3 tahun dengan penyajian dramatis.
+                        </p>
+                        <!-- Kaki Kartu (Tags & Tombol Aksi) -->
+                        <div class="mt-6 pt-6 border-t border-neutral-100 dark:border-neutral-800 flex flex-wrap gap-4 items-center justify-between">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-xs text-neutral-600 dark:text-neutral-300 font-medium">Dokumenter</span>
+                                <span class="px-3 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-xs text-neutral-600 dark:text-neutral-300 font-medium">Kenangan</span>
+                                <span class="px-3 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-xs text-neutral-600 dark:text-neutral-300 font-medium">Sekolah</span>
+                            </div>
+                            <button onclick="openModalByKey('p5')" class="text-xs font-bold text-accent hover:underline flex items-center gap-1">
+                                <span data-i18n="btn_detail_full">Detail Selengkapnya</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyek 6: Cinematic Slowmotion (Full Width) -->
+                <div class="project-card reveal bg-white dark:bg-[#141414] rounded-[32px] overflow-hidden border border-neutral-200/60 dark:border-neutral-800 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col" data-category="promosi">
+                    <!-- Wadah Video Rasio Asli 16:9 Penuh -->
+                    <div class="relative overflow-hidden aspect-[16/9] w-full bg-black">
+                        <span class="absolute top-4 left-4 z-10 px-3 py-1 bg-red-600 text-white text-[10px] font-bold rounded-full tracking-wider uppercase">CINEMATIC 3</span>
+                        <video class="w-full h-full object-cover" 
+                            poster="" 
+                            controls
+                            playsinline 
+                            ontimeupdate="if(this.currentTime >= 30) {this.currentTime = 0; this.play();}">
+                            <source src="bahan/assets/videos/curug.mp4" type="video/mp4">
+                            <source src="https://assets.mixkit.co/videos/preview/mixkit-modern-city-street-with-traffic-at-night-42283-large.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <!-- Deskripsi Berada Tepat di Bawah Video -->
+                    <div class="p-8">
+                        <span data-i18n="p6_cat" class="text-xs font-mono text-accent uppercase tracking-widest">Calm Vibes</span>
+                        <h3 data-i18n="p6_title" class="text-2xl font-bold text-brand dark:text-white mt-2 leading-snug">Cinematic Tempat Wisata</h3>
+                        <p data-i18n="p6_desc" class="text-neutral-500 dark:text-neutral-400 text-sm mt-3 font-light leading-relaxed">
+                            Pembuatan video cinematic slow motion yang menyorot mengenai tempat wisata alam dengan lagu instrumental yang menenangkan.
+                        </p>
+                        <!-- Kaki Kartu (Tags & Tombol Aksi) -->
+                        <div class="mt-6 pt-6 border-t border-neutral-100 dark:border-neutral-800 flex flex-wrap gap-4 items-center justify-between">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-xs text-neutral-600 dark:text-neutral-300 font-medium">Cinematic</span>
+                                <span class="px-3 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-xs text-neutral-600 dark:text-neutral-300 font-medium">Tempat Wisata</span>
+                                <span class="px-3 py-1 bg-neutral-100 dark:bg-neutral-800 rounded-lg text-xs text-neutral-600 dark:text-neutral-300 font-medium">Slow Motion</span>
+                            </div>
+                            <button onclick="openModalByKey('p6')" class="text-xs font-bold text-accent hover:underline flex items-center gap-1">
+                                <span data-i18n="btn_detail_full">Detail Selengkapnya</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Riwayat Garis Waktu Perjalanan -->
+    <section id="timeline" class="py-28 md:py-36 bg-[#FAFAFA] dark:bg-[#0E0E0E] border-y border-neutral-100 dark:border-neutral-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            
+            <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+                <p data-i18n="timeline_eyebrow" class="text-xs font-bold tracking-widest text-accent uppercase mb-3">RIWAYAT PERJALANAN</p>
+                <h2 data-i18n="timeline_title" class="text-3xl md:text-5xl font-extrabold tracking-tight text-brand dark:text-white">Edukasi, Pengalaman, & Pencapaian</h2>
+                <p data-i18n="timeline_subtitle" class="text-neutral-500 dark:text-neutral-400 text-sm sm:text-base font-light mt-4">Garis waktu dedikasi saya di bidang mekatronika, produksi konten kreatif, hingga kepengurusan organisasi.</p>
+            </div>
+
+            <div class="relative border-l border-neutral-200 dark:border-neutral-800 max-w-4xl mx-auto pl-6 sm:pl-10 flex flex-col gap-12">
+                
+                <!-- Item 1: Universitas Terbuka (Pendidikan Saat Ini) -->
+                <div class="relative reveal">
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-1 w-[14px] h-[14px] rounded-full bg-accent border-4 border-white dark:border-[#0E0E0E] shadow"></div>
+                    <span data-i18n="t1_date" class="text-xs font-mono font-bold text-accent uppercase tracking-widest">2026 — Sekarang</span>
+                    <h3 data-i18n="t1_title" class="text-xl font-extrabold text-brand dark:text-white mt-1.5">Mahasiswa Ilmu Komunikasi</h3>
+                    <p data-i18n="t1_sub" class="text-xs font-bold text-neutral-400 uppercase tracking-widest mt-0.5">Universitas Terbuka</p>
+                    <p data-i18n="t1_desc" class="text-neutral-500 dark:text-neutral-400 text-sm mt-3 leading-relaxed font-light">
+                        Menempuh pendidikan tinggi di bidang Ilmu Komunikasi guna memperdalam teori komunikasi massa, psikologi audiens, serta strategi penyampaian pesan kreatif yang relevan dengan ekosistem media digital modern.
+                    </p>
+                </div>
+
+                <!-- Item 2: DinusFest Juara 1 -->
+                <div class="relative reveal">
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-1 w-[14px] h-[14px] rounded-full bg-brand dark:bg-white border-4 border-white dark:border-[#0E0E0E] shadow"></div>
+                    <span data-i18n="t2_date" class="text-xs font-mono font-bold text-neutral-400 uppercase tracking-widest">Awal 2025</span>
+                    <h3 data-i18n="t2_title" class="text-xl font-extrabold text-brand dark:text-white mt-1.5">Juara 1 Vlog Nasional</h3>
+                    <p data-i18n="t2_sub" class="text-xs font-bold text-neutral-400 uppercase tracking-widest mt-0.5">DinusFest 2025 (UDINUS)</p>
+                    <p data-i18n="t2_desc" class="text-neutral-500 dark:text-neutral-400 text-sm mt-3 leading-relaxed font-light">
+                        Mewakili sekolah dalam kompetisi tingkat nasional DinusFest 2025 untuk memproduksi video pengenalan lingkungan kampus. Melalui teknik pengambilan gambar yang dinamis dan peran aktor yang profesional, berhasil meraih penghargaan Juara 1 Nasional.
+                    </p>
+                </div>
+
+                <!-- Item 3: SMK Negeri 7 Semarang -->
+                <div class="relative reveal">
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-1 w-[14px] h-[14px] rounded-full bg-brand dark:bg-white border-4 border-white dark:border-[#0E0E0E] shadow"></div>
+                    <span class="text-xs font-mono font-bold text-neutral-400 uppercase tracking-widest">2023 – 2026</span>
+                    <h3 data-i18n="t3_title" class="text-xl font-extrabold text-brand dark:text-white mt-1.5">Pendidikan Teknik Mekatronika</h3>
+                    <p data-i18n="t3_sub" class="text-xs font-bold text-neutral-400 uppercase tracking-widest mt-0.5">SMK Negeri 7 Semarang (STEMBA)</p>
+                    <p data-i18n="t3_desc" class="text-neutral-500 dark:text-neutral-400 text-sm mt-3 leading-relaxed font-light">
+                        Mempelajari integrasi sistem mekanik, kelistrikan, serta pemrograman otomatisasi pada sekolah kejuruan rujukan. Pendidikan ini melatih saya untuk memiliki pola pikir logis, presisi, serta responsif dalam menyelesaikan isu teknis.
+                    </p>
+                </div>
+
+                <!-- Item 4: Content Creator Personal Project -->
+                <div class="relative reveal">
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-1 w-[14px] h-[14px] rounded-full bg-brand dark:bg-white border-4 border-white dark:border-[#0E0E0E] shadow"></div>
+                    <span data-i18n="t4_date" class="text-xs font-mono font-bold text-neutral-400 uppercase tracking-widest">2023 — Sekarang</span>
+                    <h3 data-i18n="t4_title" class="text-xl font-extrabold text-brand dark:text-white mt-1.5">Kreator Konten Mandiri (Proyek Personal)</h3>
+                    <p data-i18n="t4_sub" class="text-xs font-bold text-neutral-400 uppercase tracking-widest mt-0.5">Kreator Konten & Editor Video</p>
+                    <p data-i18n="t4_desc" class="text-neutral-500 dark:text-neutral-400 text-sm mt-3 leading-relaxed font-light">
+                        Aktif memproduksi konten visual berformat vertikal untuk media sosial. Mengelola seluruh proses produksi secara mandiri, mulai dari perumusan ide dasar, penulisan naskah, perekaman visual menggunakan perangkat seluler, hingga proses penyuntingan akhir di CapCut.
+                    </p>
+                </div>
+
+                <!-- Item 5: Pramuka (Ambalan) -->
+                <div class="relative reveal">
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-1 w-[14px] h-[14px] rounded-full bg-brand dark:bg-white border-4 border-white dark:border-[#0E0E0E] shadow"></div>
+                    <span class="text-xs font-mono font-bold text-neutral-400 uppercase tracking-widest">2023 — 2025</span>
+                    <h3 data-i18n="t5_title" class="text-xl font-extrabold text-brand dark:text-white mt-1.5">Hubungan Masyarakat (Humas) Eksternal Pramuka</h3>
+                    <p data-i18n="t5_sub" class="text-xs font-bold text-neutral-400 uppercase tracking-widest mt-0.5">Organisasi Kepanduan Pramuka</p>
+                    <p data-i18n="t5_desc" class="text-neutral-500 dark:text-neutral-400 text-sm mt-3 leading-relaxed font-light">
+                        Bertindak sebagai komunikator yang menjembatani hubungan dengan pihak eksternal, mengurus dokumen perizinan, melakukan survei acara lokasi, serta mengoordinasikan jalannya operasional kegiatan luar ruangan.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Tools / Skills Section -->
+    <section id="skills" class="py-28 md:py-36 bg-white dark:bg-[#0A0A0A] transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-4 flex flex-col items-start gap-4 reveal">
+                    <p data-i18n="skills_eyebrow" class="text-xs font-bold tracking-widest text-accent uppercase">PERANGKAT UTAMA</p>
+                    <h2 data-i18n="skills_title" class="text-3xl md:text-4xl font-extrabold tracking-tight text-brand dark:text-white">Perangkat Kerja Pendukung Produktivitas</h2>
+                    <p data-i18n="skills_subtitle" class="text-neutral-500 dark:text-neutral-400 text-sm font-light leading-relaxed">
+                        Aplikasi dan ekosistem digital yang saya gunakan untuk menunjang proses penyuntingan visual secara cepat, terstruktur, dan menghasilkan output berstandar profesional.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-4 reveal">
+                    
+                    <div class="bg-neutral-50 dark:bg-[#141414] border border-neutral-100 dark:border-neutral-800 hover:border-accent dark:hover:border-accent p-6 rounded-2xl flex flex-col gap-3 transition-all duration-300">
+                        <i data-lucide="video" class="w-6 h-6 text-accent"></i>
+                        <h4 class="text-sm font-bold text-brand dark:text-white">CapCut Mobile</h4>
+                        <p data-i18n="tool_capcut" class="text-xs text-neutral-400 font-light">Penyuntingan video seluler efisiensi tinggi, transisi mulus, dan rendering cepat.</p>
+                    </div>
+
+                    <div class="bg-neutral-50 dark:bg-[#141414] border border-neutral-100 dark:border-neutral-800 hover:border-accent dark:hover:border-accent p-6 rounded-2xl flex flex-col gap-3 transition-all duration-300">
+                        <i data-lucide="palette" class="w-6 h-6 text-accent"></i>
+                        <h4 class="text-sm font-bold text-brand dark:text-white">Canva Pro</h4>
+                        <p data-i18n="tool_canva" class="text-xs text-neutral-400 font-light">Perancangan visual, tata letak, presentasi, serta pembuatan moodboard konsep.</p>
+                    </div>
+
+                    <div class="bg-neutral-50 dark:bg-[#141414] border border-neutral-100 dark:border-neutral-800 hover:border-accent dark:hover:border-accent p-6 rounded-2xl flex flex-col gap-3 transition-all duration-300">
+                        <i data-lucide="film" class="w-6 h-6 text-accent"></i>
+                        <h4 class="text-sm font-bold text-brand dark:text-white">Alight Motion</h4>
+                        <p data-i18n="tool_am" class="text-xs text-neutral-400 font-light">Pembuatan grafis bergerak, animasi teks dinamis, dan kustomisasi transisi visual.</p>
+                    </div>
+
+                    <div class="bg-neutral-50 dark:bg-[#141414] border border-neutral-100 dark:border-neutral-800 hover:border-accent dark:hover:border-accent p-6 rounded-2xl flex flex-col gap-3 transition-all duration-300">
+                        <i data-lucide="smartphone" class="w-6 h-6 text-accent"></i>
+                        <h4 class="text-sm font-bold text-brand dark:text-white">TikTok Creator</h4>
+                        <p data-i18n="tool_tt" class="text-xs text-neutral-400 font-light">Analisis tren, pemetaan audio populer, serta penguasaan distribusi algoritma.</p>
+                    </div>
+
+                    <div class="bg-neutral-50 dark:bg-[#141414] border border-neutral-100 dark:border-neutral-800 hover:border-accent dark:hover:border-accent p-6 rounded-2xl flex flex-col gap-3 transition-all duration-300">
+                        <img src="bahan/assets/images/instagram.png" alt="Instagram" class="w-6 h-6 object-contain" onerror="this.src='https://placehold.co/24x24/E1306C/FFFFFF?text=IG'">
+                        <h4 class="text-sm font-bold text-brand dark:text-white">Instagram Reels</h4>
+                        <p data-i18n="tool_ig" class="text-xs text-neutral-400 font-light">Penerapan strategi storytelling mikro berorientasi pada profil audiens profesional.</p>
+                    </div>
+
+                    <div class="bg-neutral-50 dark:bg-[#141414] border border-neutral-100 dark:border-neutral-800 hover:border-accent dark:hover:border-accent p-6 rounded-2xl flex flex-col gap-3 transition-all duration-300">
+                        <img src="bahan/assets/images/play.png" alt="YouTube" class="w-6 h-6 object-contain" onerror="this.src='https://placehold.co/24x24/FF0000/FFFFFF?text=YT'">
+                        <h4 class="text-sm font-bold text-brand dark:text-white">YouTube Shorts</h4>
+                        <p data-i18n="tool_yt" class="text-xs text-neutral-400 font-light">Produksi konten edukatif yang dirancang khusus mempertahankan retensi tinggi.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Kolaborasi & Kontak Medsos (Instagram & TikTok ke @restizu) -->
+    <section id="contact" class="py-28 md:py-36 bg-[#F8F8F8] dark:bg-[#111111] border-t border-neutral-100 dark:border-neutral-800/80 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-6 text-center flex flex-col items-center gap-10 reveal">
+            
+            <div class="max-w-2xl">
+                <p data-i18n="contact_eyebrow" class="text-xs font-bold tracking-widest text-accent uppercase mb-3">KOLABORASI</p>
+                <h2 data-i18n="contact_title" class="text-4xl md:text-6xl font-extrabold tracking-tighter text-brand dark:text-white leading-[1.05]">
+                    Tertarik Memulai Proyek Kolaborasi Bersama Saya?
+                </h2>
+                <p data-i18n="contact_subtitle" class="text-neutral-500 dark:text-neutral-400 text-base sm:text-lg font-light mt-6 leading-relaxed">
+                    Ingin memproduksi video promosi yang berdampak, video Reels/Shorts untuk pertumbuhan media sosial Anda, atau membutuhkan jasa penyuntingan video profesional? Silakan hubungi saya secara langsung melalui salah satu opsi di bawah ini.
+                </p>
+            </div>
+
+            <!-- Grid Kontak Kartu Premium ala Apple -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl mt-4">
+                
+                <!-- WhatsApp -->
+                <a href="https://wa.me/62895343356550" target="_blank" class="p-6 rounded-3xl bg-white dark:bg-[#181818] border border-neutral-200/80 dark:border-neutral-800 hover:border-green-500 dark:hover:border-green-500 hover:shadow-lg transition-all duration-300 flex items-center gap-4 text-left group">
+                    <div class="w-12 h-12 rounded-full bg-green-50 dark:bg-green-950/40 flex items-center justify-center text-green-600 group-hover:bg-green-600 group-hover:text-white transition-all duration-300">
+                        <img
+                            src="bahan/assets/images/wa.jfif"
+                            alt="WhatsApp"
+                            class="w-10 h-10 object-contain rounded-full"
+                            onerror="this.src='https://placehold.co/40x40/25D366/FFFFFF?text=WA'">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-brand dark:text-white">WhatsApp</h4>
+                        <p class="text-xs text-neutral-400 mt-0.5">+62 895-3433-56550</p>
+                    </div>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-neutral-300 dark:text-neutral-600 ml-auto group-hover:text-green-500 group-hover:translate-x-1 transition-all"></i>
+                </a>
+
+                <!-- Instagram (Diarahkan ke user @restizu) -->
+                <a href="https://www.instagram.com/restizu" target="_blank" class="p-6 rounded-3xl bg-white dark:bg-[#181818] border border-neutral-200/80 dark:border-neutral-800 hover:border-accent dark:hover:border-accent hover:shadow-lg transition-all duration-300 flex items-center gap-4 text-left group">
+                    <div class="w-12 h-12 rounded-full bg-pink-50 dark:bg-pink-950/40 flex items-center justify-center text-pink-600 group-hover:bg-pink-600 group-hover:text-white transition-all duration-300">
+                        <img
+                            src="bahan/assets/images/instagram.jfif"
+                            alt="Instagram"
+                            class="w-10 h-10 object-contain rounded-full"
+                            onerror="this.src='https://placehold.co/40x40/E1306C/FFFFFF?text=IG'">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-brand dark:text-white">Instagram</h4>
+                        <p class="text-xs text-neutral-400 mt-0.5">@restizu</p>
+                    </div>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-neutral-300 dark:text-neutral-600 ml-auto group-hover:text-accent group-hover:translate-x-1 transition-all"></i>
+                </a>
+
+                <!-- TikTok (Diarahkan ke user @restizu) -->
+                <a href="https://www.tiktok.com/@restizu" target="_blank" class="p-6 rounded-3xl bg-white dark:bg-[#181818] border border-neutral-200/80 dark:border-neutral-800 hover:border-brand dark:hover:border-neutral-500 hover:shadow-lg transition-all duration-300 flex items-center gap-4 text-left group">
+                    <div class="w-12 h-12 rounded-full bg-neutral-900 flex items-center justify-center text-white group-hover:bg-neutral-800 transition-all duration-300">
+                        <img
+                            src="bahan/assets/images/tt.png"
+                            alt="TikTok"
+                            class="w-10 h-10 object-contain rounded-full"
+                            onerror="this.src='https://placehold.co/40x40/000000/FFFFFF?text=TT'">
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-brand dark:text-white">TikTok</h4>
+                        <p class="text-xs text-neutral-400 mt-0.5">@restizu</p>
+                    </div>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-neutral-300 dark:text-neutral-600 ml-auto group-hover:text-brand dark:group-hover:text-white group-hover:translate-x-1 transition-all"></i>
+                </a>
+
+                <!-- Email Resmi -->
+                <a href="mailto:zulfikrirestian@gmail.com" class="p-6 rounded-3xl bg-white dark:bg-[#181818] border border-neutral-200/80 dark:border-neutral-800 hover:border-red-500 dark:hover:border-red-500 hover:shadow-lg transition-all duration-300 flex items-center gap-4 text-left group">
+                    <div class="w-12 h-12 rounded-full bg-red-50 dark:bg-red-950/40 flex items-center justify-center text-red-600 group-hover:bg-red-600 group-hover:text-white transition-all duration-300">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 data-i18n="contact_email_title" class="text-sm font-bold text-brand dark:text-white">Email Resmi</h4>
+                        <p class="text-xs text-neutral-400 mt-0.5">zulfikrirestian@gmail.com</p>
+                    </div>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-neutral-300 dark:text-neutral-600 ml-auto group-hover:text-red-500 group-hover:translate-x-1 transition-all"></i>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Minimalis -->
+    <footer class="py-12 bg-white dark:bg-[#0A0A0A] border-t border-neutral-100 dark:border-neutral-800/80 text-xs text-neutral-400 select-none transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+            
+            <div class="flex items-center gap-2 font-bold tracking-tight text-neutral-800 dark:text-neutral-200">
+                <span class="w-2.5 h-2.5 bg-accent rounded-full"></span>
+                <span data-i18n="footer_brand">RESTIAN ZULFIKRI — KREATOR KONTEN</span>
+            </div>
+
+            <p data-i18n="footer_rights" class="font-light">© 2026 Restian Zulfikri. Hak Cipta Dilindungi.</p>
+
+            <button onclick="scrollToTop()" class="flex items-center gap-1 hover:text-brand dark:hover:text-white font-medium transition-colors" aria-label="Kembali ke Atas">
+                <span data-i18n="footer_top">Kembali ke Atas</span>
+                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Elemen Modal Detail Proyek -->
+    <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white dark:bg-[#141414] max-w-lg w-full rounded-3xl p-8 shadow-2xl border border-neutral-100 dark:border-neutral-800 mx-6 relative transform scale-95 transition-all duration-300">
+            <button onclick="closeModal()" class="absolute top-6 right-6 p-1.5 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors" aria-label="Tutup">
+                <i data-lucide="x" class="w-5 h-5 text-neutral-500 dark:text-neutral-400"></i>
+            </button>
+            <div id="modal-body-content" class="flex flex-col gap-4 mt-4">
+                <!-- Konten dinamis via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* Inisialisasi ikon Lucide */
+        lucide.createIcons();
+
+        /* Kamus Terjemahan Dwi-Bahasa (Indonesia & Inggris) */
+        const translations = {
+            id: {
+                nav_home: "Beranda",
+                nav_about: "Tentang",
+                nav_about_full: "Tentang Saya",
+                nav_projects: "Karya",
+                nav_projects_full: "Karya Kreatif",
+                nav_timeline: "Perjalanan",
+                nav_timeline_full: "Riwayat Perjalanan",
+                nav_skills: "Daily Tools",
+                nav_contact: "Kontak",
+                nav_contact_full: "Kontak Kolaborasi",
+                hero_badge: "Produksi Video & Konten Kreator",
+                hero_greeting: "Halo, saya",
+                hero_desc: "Saya dapat membuat karya visual bernilai estetika tinggi dengan elemen yang cocok. Gabungan asik antara logika terstruktur mekatronika dan kreativitas tanpa batas, modal smartphone saja!",
+                hero_cta_work: "Lihat Karya",
+                hero_cta_contact: "Kontak Saya",
+                stat_projects: "Proyek Selesai",
+                stat_views: "Total Penonton",
+                stat_exp: "Tahun Pengalaman",
+                stat_award: "Juara 1 Vlog Nasional",
+                about_eyebrow: "TENTANG SAYA",
+                about_title: "Mengintegrasikan Presisi Mekatronika dengan Estetika Visual Multimedia",
+                about_p1: 'Saya adalah lulusan dari <strong class="font-semibold text-brand dark:text-white">SMK Negeri 7 Semarang (STEMBA)</strong> jurusan Teknik Mekatronika. Latar belakang pendidikan ini membekali saya dengan pola pikir logis-analitis yang kuat, pemahaman sistem terstruktur, serta kedisiplinan tingkat tinggi.',
+                about_p2: 'Namun, minat terbesar saya tertanam kuat pada bidang <strong class="font-semibold text-brand dark:text-white">Content Creation, Mobile Videography, dan Video Editing</strong>. Memanfaatkan ekosistem aplikasi seluler seperti <strong class="font-semibold text-brand dark:text-white">CapCut</strong>, saya mendedikasikan keahlian saya untuk mengonversi gagasan kreatif menjadi konten vertikal yang berdurasi singkat, memikat, dan memiliki retensi audiens yang optimal.',
+                about_p3: 'Saya senantiasa mengikuti pergerakan tren digital secara aktif, menyusun rancangan konsep naskah yang matang, serta mengeksplorasi sudut pengambilan gambar yang unik demi menghasilkan karya visual berkualitas tinggi yang berdampak luas.',
+                about_p4: 'Saat ini, saya tengah menempuh pendidikan tinggi di <strong class="font-semibold text-brand dark:text-white">Universitas Terbuka</strong> pada jurusan <strong class="font-semibold text-brand dark:text-white">Ilmu Komunikasi</strong>. Studi ini semakin memperdalam pemahaman saya mengenai teori komunikasi massa, psikologi audiens, dan strategi penyampaian pesan yang efektif, sehingga setiap karya visual yang saya ciptakan tidak hanya menarik secara estetika, tetapi juga mampu menjangkau serta membangun koneksi yang kuat dengan audiens.',
+                trait_fast: "Cepat Belajar",
+                trait_detail: "Sangat Detail",
+                trait_collab: "Kolaboratif",
+                projects_eyebrow: "PORTOFOLIO PILIHAN",
+                projects_title: "Koleksi Karya Kreatif Terpilih",
+                filter_all: "Semua",
+                filter_vlog: "Vlog Kampus",
+                filter_promo: "Edukasi & Promosi",
+                btn_detail: "Detail",
+                btn_detail_full: "Detail Selengkapnya",
+                landscape_heading: "Video Format Landscape (Cinematic / YouTube 16:9)",
+                p1_cat: "Pembahasan Kamera Smartphone",
+                p1_title: "Anti-Banding pada Kamera",
+                p1_desc: "Membahas mengenai solusi cahaya berkedip pada kamera smartphone dengan detail.",
+                p1_modal: "Karya video klip vertikal berskala 9:16 yang membahas solusi dari perekaman kamera smartphone yang berkedip ketika akan mengambil video ataupun foto.",
+                p2_cat: "Kategori: Edukasi & B-Roll",
+                p2_title: "Kegiatan Ekstrakurikuler",
+                p2_desc: "Membuat konten dengan B-Roll yang didapat dari sumber eksternal.",
+                p2_modal: "Video yang menggunakan B-Roll yang didapat dari internet sebagai bantuan dalam memaparkan penjelasan isi konten.",
+                p3_cat: "Vlog Harian",
+                p3_title: "Kunjungan Universitas Stekom",
+                p3_desc: "Membuat video vlog aktivitas keseharian saat berada di Universitas Stekom bernuansa senang.",
+                p3_modal: "Video vlog yang dibuat menggunakan teks typografi dengan perpindahan scene by scene ketika sedang mengikuti kegiatan acara.",
+                p4_cat: "PENGENALAN KAMPUS",
+                p4_title: "Lomba Vlog DINUSFEST",
+                p4_desc: "Pembuatan video pengenalan Vlog di lingkungan Universitas Dian Nuswantoro dengan style pembawaan video yang menyenangkan dan ramah.",
+                p4_modal: "Video berformat 16:9 yang menggambarkan penjelasan mengenai suatu kampus atau universitas pada acara DinusFest 2025.",
+                p5_cat: "Dokumenter Mini",
+                p5_title: "Perpisahan Sekolah Kelulusan",
+                p5_desc: "Sebuah narasi visual perjalanan selama menempuh pendidikan di SMK Negeri 7 Semarang selama 3 tahun dengan penyajian dramatis.",
+                p5_modal: "Karya dokumentasi selama menempuh pendidikan dengan mengambil cuplikan tempat tempat di lingkungan sekolah dipadukan dengan efek, visual, dan audio yang cinematic.",
+                p6_cat: "Calm Vibes",
+                p6_title: "Cinematic Tempat Wisata",
+                p6_desc: "Pembuatan video cinematic slow motion yang menyorot mengenai tempat wisata alam dengan lagu instrumental yang menenangkan.",
+                p6_modal: "Video singkat cinematic yang diambil menggunakan smartphone dan editing yang diambil dari beberapa cuplikan pendek yang digabungkan menjadi satu.",
+                timeline_eyebrow: "RIWAYAT PERJALANAN",
+                timeline_title: "Edukasi, Pengalaman, & Pencapaian",
+                timeline_subtitle: "Garis waktu dedikasi saya di bidang mekatronika, produksi konten kreatif, hingga kepengurusan organisasi.",
+                t1_date: "2026 — Sekarang",
+                t1_title: "Mahasiswa Ilmu Komunikasi",
+                t1_sub: "Universitas Terbuka",
+                t1_desc: "Menempuh pendidikan tinggi di bidang Ilmu Komunikasi guna memperdalam teori komunikasi massa, psikologi audiens, serta strategi penyampaian pesan kreatif yang relevan dengan ekosistem media digital modern.",
+                t2_date: "Awal 2025",
+                t2_title: "Juara 1 Vlog Nasional",
+                t2_sub: "DinusFest 2025 (UDINUS)",
+                t2_desc: "Mewakili sekolah dalam kompetisi tingkat nasional DinusFest 2025 untuk memproduksi video pengenalan lingkungan kampus. Melalui teknik pengambilan gambar yang dinamis dan peran aktor yang profesional, berhasil meraih penghargaan Juara 1 Nasional.",
+                t3_title: "Pendidikan Teknik Mekatronika",
+                t3_sub: "SMK Negeri 7 Semarang (STEMBA)",
+                t3_desc: "Mempelajari integrasi sistem mekanik, kelistrikan, serta pemrograman otomatisasi pada sekolah kejuruan rujukan. Pendidikan ini melatih saya untuk memiliki pola pikir logis, presisi, serta responsif dalam menyelesaikan isu teknis.",
+                t4_date: "2023 — Sekarang",
+                t4_title: "Kreator Konten Mandiri (Proyek Personal)",
+                t4_sub: "Kreator Konten & Editor Video",
+                t4_desc: "Aktif memproduksi konten visual berformat vertikal untuk media sosial. Mengelola seluruh proses produksi secara mandiri, mulai dari perumusan ide dasar, penulisan naskah, perekaman visual menggunakan perangkat seluler, hingga proses penyuntingan akhir di CapCut.",
+                t5_title: "Hubungan Masyarakat (Humas) Eksternal Pramuka",
+                t5_sub: "Organisasi Kepanduan Pramuka",
+                t5_desc: "Bertindak sebagai komunikator yang menjembatani hubungan dengan pihak eksternal, mengurus dokumen perizinan, melakukan survei acara lokasi, serta mengoordinasikan jalannya operasional kegiatan luar ruangan.",
+                skills_eyebrow: "PERANGKAT UTAMA",
+                skills_title: "Perangkat Kerja Pendukung Produktivitas",
+                skills_subtitle: "Aplikasi dan ekosistem digital yang saya gunakan untuk menunjang proses penyuntingan visual secara cepat, terstruktur, dan menghasilkan output berstandar profesional.",
+                tool_capcut: "Penyuntingan video seluler efisiensi tinggi, transisi mulus, dan rendering cepat.",
+                tool_canva: "Perancangan visual, tata letak, presentasi, serta pembuatan moodboard konsep.",
+                tool_am: "Pembuatan grafis bergerak, animasi teks dinamis, dan kustomisasi transisi visual.",
+                tool_tt: "Analisis tren, pemetaan audio populer, serta penguasaan distribusi algoritma.",
+                tool_ig: "Penerapan strategi storytelling mikro berorientasi pada profil audiens profesional.",
+                tool_yt: "Produksi konten edukatif yang dirancang khusus mempertahankan retensi tinggi.",
+                contact_eyebrow: "KOLABORASI",
+                contact_title: "Tertarik Memulai Proyek Kolaborasi Bersama Saya?",
+                contact_subtitle: "Ingin memproduksi video promosi yang berdampak, video Reels/Shorts untuk pertumbuhan media sosial Anda, atau membutuhkan jasa penyuntingan video profesional? Silakan hubungi saya secara langsung melalui salah satu opsi di bawah ini.",
+                contact_email_title: "Email Resmi",
+                footer_brand: "RESTIAN ZULFIKRI — KREATOR KONTEN",
+                footer_rights: "© 2026 Restian Zulfikri. Hak Cipta Dilindungi.",
+                footer_top: "Kembali ke Atas",
+                modal_badge: "Detail Karya",
+                modal_close: "Tutup"
+            },
+            en: {
+                nav_home: "Home",
+                nav_about: "About",
+                nav_about_full: "About Me",
+                nav_projects: "Works",
+                nav_projects_full: "Creative Works",
+                nav_timeline: "Journey",
+                nav_timeline_full: "Journey & Timeline",
+                nav_skills: "Daily Tools",
+                nav_contact: "Contact",
+                nav_contact_full: "Collaboration Contact",
+                hero_badge: "Video Production & Content Creator",
+                hero_greeting: "Hi, I'm",
+                hero_desc: "I craft high-aesthetic visual works with well-matched elements. A fun blend of structured mechatronics logic and boundless creativity—using just a smartphone!",
+                hero_cta_work: "View Works",
+                hero_cta_contact: "Contact Me",
+                stat_projects: "Projects Completed",
+                stat_views: "Total Views",
+                stat_exp: "Years Experience",
+                stat_award: "1st Place National Vlog",
+                about_eyebrow: "ABOUT ME",
+                about_title: "Integrating Mechatronics Precision with Multimedia Visual Aesthetics",
+                about_p1: 'I am a graduate of <strong class="font-semibold text-brand dark:text-white">SMK Negeri 7 Semarang (STEMBA)</strong> majoring in Mechatronics Engineering. This educational background equipped me with a strong logical-analytical mindset, structured system understanding, and high discipline.',
+                about_p2: 'However, my greatest passion lies deeply in <strong class="font-semibold text-brand dark:text-white">Content Creation, Mobile Videography, and Video Editing</strong>. Leveraging mobile ecosystems like <strong class="font-semibold text-brand dark:text-white">CapCut</strong>, I dedicate my skills to transforming creative ideas into short-form vertical content that is engaging and optimized for audience retention.',
+                about_p3: 'I actively follow digital trend shifts, draft well-structured scripts, and explore unique camera angles to produce high-quality visual works with wide impact.',
+                about_p4: 'Currently, I am pursuing higher education at <strong class="font-semibold text-brand dark:text-white">Universitas Terbuka</strong> majoring in <strong class="font-semibold text-brand dark:text-white">Communication Science</strong>. This study deepens my understanding of mass communication theories, audience psychology, and effective messaging strategies—ensuring every visual piece I create is not only aesthetically compelling, but also builds a strong connection with its audience.',
+                trait_fast: "Fast Learner",
+                trait_detail: "Detail-Oriented",
+                trait_collab: "Collaborative",
+                projects_eyebrow: "SELECTED PORTFOLIO",
+                projects_title: "Selected Creative Works Collection",
+                filter_all: "All",
+                filter_vlog: "Campus Vlog",
+                filter_promo: "Education & Promo",
+                btn_detail: "Details",
+                btn_detail_full: "Full Details",
+                landscape_heading: "Landscape Video Format (Cinematic / YouTube 16:9)",
+                p1_cat: "Smartphone Camera Tech",
+                p1_title: "Anti-Banding on Camera",
+                p1_desc: "Discussing solutions for flickering light issues on smartphone cameras in detail.",
+                p1_modal: "A 9:16 vertical video clip explaining practical solutions to fix light flickering issues when recording videos or taking photos on a smartphone.",
+                p2_cat: "Category: Education & B-Roll",
+                p2_title: "Extracurricular Activities",
+                p2_desc: "Creating educational content enhanced with curated external B-Roll footage.",
+                p2_modal: "An informative video incorporating external B-Roll footage to visually support and clarify the core explanation.",
+                p3_cat: "Daily Vlog",
+                p3_title: "Stekom University Visit",
+                p3_desc: "A cheerful daily vlog capturing activities during a campus visit to Stekom University.",
+                p3_modal: "A daily vlog crafted with kinetic typography and smooth scene-by-scene transitions during a campus event.",
+                p4_cat: "CAMPUS INTRODUCTION",
+                p4_title: "DINUSFEST Vlog Competition",
+                p4_desc: "An engaging and friendly campus introduction vlog around Universitas Dian Nuswantoro.",
+                p4_modal: "A 16:9 widescreen vlog introducing the campus environment and spirit at DinusFest 2025, winning 1st Place Nationally.",
+                p5_cat: "Mini Documentary",
+                p5_title: "School Graduation Farewell",
+                p5_desc: "A dramatic visual narrative chronicling a 3-year educational journey at SMK Negeri 7 Semarang.",
+                p5_modal: "A graduation documentary capturing memorable corners of the school combined with cinematic effects, visuals, and audio.",
+                p6_cat: "Calm Vibes",
+                p6_title: "Cinematic Tourist Destination",
+                p6_desc: "A slow-motion cinematic video highlighting natural tourist destinations paired with calming instrumental music.",
+                p6_modal: "A short cinematic piece shot entirely on a smartphone, blending multiple slow-motion clips into a serene visual story.",
+                timeline_eyebrow: "JOURNEY TIMELINE",
+                timeline_title: "Education, Experience, & Achievements",
+                timeline_subtitle: "A timeline of my dedication in mechatronics, creative content production, and organizational leadership.",
+                t1_date: "2026 — Present",
+                t1_title: "Communication Science Student",
+                t1_sub: "Universitas Terbuka",
+                t1_desc: "Pursuing higher education in Communication Science to deepen knowledge in mass communication theory, audience psychology, and creative messaging strategies in the modern digital media ecosystem.",
+                t2_date: "Early 2025",
+                t2_title: "1st Place National Vlog",
+                t2_sub: "DinusFest 2025 (UDINUS)",
+                t2_desc: "Represented the school in the DinusFest 2025 national competition to produce a campus introduction video. Through dynamic camera work and engaging storytelling, won 1st Place Nationally.",
+                t3_title: "Mechatronics Engineering Education",
+                t3_sub: "SMK Negeri 7 Semarang (STEMBA)",
+                t3_desc: "Studied the integration of mechanical systems, electrical engineering, and automation programming at a leading vocational school—training logical thinking, precision, and technical problem-solving.",
+                t4_date: "2023 — Present",
+                t4_title: "Independent Content Creator (Personal Projects)",
+                t4_sub: "Content Creator & Video Editor",
+                t4_desc: "Actively producing vertical visual content for social media. Managing the entire production pipeline independently—from ideation and scriptwriting to mobile shooting and final editing in CapCut.",
+                t5_title: "External Public Relations (PR) — Scout",
+                t5_sub: "Scout Organization (Ambalan)",
+                t5_desc: "Acted as a liaison bridging communication with external parties, handling permit documents, conducting venue surveys, and coordinating outdoor event operations.",
+                skills_eyebrow: "MAIN TOOLS",
+                skills_title: "Productivity-Supporting Work Tools",
+                skills_subtitle: "Applications and digital ecosystems I use to support fast, structured visual editing and deliver professional-grade outputs.",
+                tool_capcut: "High-efficiency mobile video editing, seamless transitions, and fast rendering.",
+                tool_canva: "Visual design, layouts, presentations, and concept moodboard creation.",
+                tool_am: "Motion graphics creation, dynamic text animations, and custom visual transitions.",
+                tool_tt: "Trend analysis, popular audio mapping, and algorithm distribution mastery.",
+                tool_ig: "Applying micro-storytelling strategies tailored for professional audiences.",
+                tool_yt: "Producing educational content specifically engineered for high audience retention.",
+                contact_eyebrow: "COLLABORATION",
+                contact_title: "Interested in Starting a Collaboration Project With Me?",
+                contact_subtitle: "Want to produce impactful promotional videos, Reels/Shorts for your social media growth, or need professional video editing services? Feel free to contact me directly through one of the options below.",
+                contact_email_title: "Official Email",
+                footer_brand: "RESTIAN ZULFIKRI — CONTENT CREATOR",
+                footer_rights: "© 2026 Restian Zulfikri. All Rights Reserved.",
+                footer_top: "Back to Top",
+                modal_badge: "Work Details",
+                modal_close: "Close"
+            }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'id';
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            document.documentElement.lang = lang;
+
+            const labelDesktop = document.getElementById('lang-label-desktop');
+            const labelMobile = document.getElementById('lang-label-mobile');
+            if (labelDesktop) labelDesktop.textContent = lang.toUpperCase();
+            if (labelMobile) labelMobile.textContent = lang.toUpperCase();
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            const nextLang = currentLang === 'id' ? 'en' : 'id';
+            applyLanguage(nextLang);
+        }
+
+        // Terapkan bahasa tersimpan saat halaman dimuat
+        applyLanguage(currentLang);
+
+        /* Manajemen Mode Malam / Terang (Dark Mode) dengan Animasi Lingkaran Menyebar */
+        const htmlEl = document.documentElement;
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlEl.classList.add('dark');
+        }
+
+        function applyThemeState() {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateNavbarStyle();
+        }
+
+        function toggleDarkMode(event) {
+            // Tentukan titik pusat lingkaran dari posisi tombol yang diklik
+            let x = window.innerWidth - 80;
+            let y = 40;
+            if (event && event.currentTarget) {
+                const rect = event.currentTarget.getBoundingClientRect();
+                x = rect.left + rect.width / 2;
+                y = rect.top + rect.height / 2;
+            } else if (event && typeof event.clientX === 'number') {
+                x = event.clientX;
+                y = event.clientY;
+            }
+
+            // Hitung radius terjauh hingga ke sudut layar terjauh agar lingkaran menutupi seluruh website
+            const endRadius = Math.hypot(
+                Math.max(x, window.innerWidth - x),
+                Math.max(y, window.innerHeight - y)
+            );
+
+            // Gunakan View Transitions API untuk animasi lingkaran menyebar yang mulus (clip-path)
+            if (document.startViewTransition) {
+                const transition = document.startViewTransition(() => {
+                    applyThemeState();
+                });
+
+                transition.ready.then(() => {
+                    document.documentElement.animate(
+                        {
+                            clipPath: [
+                                `circle(0px at ${x}px ${y}px)`,
+                                `circle(${endRadius}px at ${x}px ${y}px)`
+                            ]
+                        },
+                        {
+                            duration: 650,
+                            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                            pseudoElement: '::view-transition-new(root)'
+                        }
+                    );
+                });
+            } else {
+                // Fallback animasi gelombang lingkaran jika browser lama tidak mendukung View Transitions
+                const willBeDark = !htmlEl.classList.contains('dark');
+                const ripple = document.createElement('div');
+                ripple.style.position = 'fixed';
+                ripple.style.left = `${x}px`;
+                ripple.style.top = `${y}px`;
+                ripple.style.width = `${endRadius * 2}px`;
+                ripple.style.height = `${endRadius * 2}px`;
+                ripple.style.borderRadius = '50%';
+                ripple.style.backgroundColor = willBeDark ? '#0A0A0A' : '#FFFFFF';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.zIndex = '9998';
+                ripple.style.transform = 'translate(-50%, -50%) scale(0)';
+                ripple.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease-out';
+                document.body.appendChild(ripple);
+
+                requestAnimationFrame(() => {
+                    ripple.style.transform = 'translate(-50%, -50%) scale(1)';
+                });
+
+                setTimeout(() => {
+                    applyThemeState();
+                    ripple.style.opacity = '0';
+                    setTimeout(() => ripple.remove(), 250);
+                }, 420);
+            }
+        }
+
+        /* Kontrol Menu Hamburger Seluler */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (mobileMenuBtn && mobileDrawer) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileDrawer.classList.toggle('hidden');
+            });
+
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileDrawer.classList.add('hidden');
+                });
+            });
+        }
+
+        /* Kontrol Kursor Kustom Liquid Glass (Semua Layar dengan Pointer Mouse) */
+        const cursor = document.getElementById('liquid-glass-cursor');
+        let mouseX = -100, mouseY = -100;
+        let cursorX = -100, cursorY = -100;
+        let cursorVisible = false;
+
+        if (window.matchMedia('(pointer: fine)').matches && cursor) {
+            document.body.style.cursor = 'none';
+            
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                if (!cursorVisible) {
+                    cursorX = mouseX;
+                    cursorY = mouseY;
+                    cursor.classList.remove('opacity-0');
+                    cursorVisible = true;
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                cursor.classList.add('opacity-0');
+                cursorVisible = false;
+            });
+
+            const updateCursor = () => {
+                const dx = mouseX - cursorX;
+                const dy = mouseY - cursorY;
+                
+                cursorX += dx * 0.15;
+                cursorY += dy * 0.15;
+
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const stretch = Math.min(distance / 120, 0.35); 
+                const scaleX = 1 + stretch;
+                const scaleY = 1 - stretch;
+                const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+
+                cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(${scaleX}, ${scaleY})`;
+                requestAnimationFrame(updateCursor);
+            };
+            
+            updateCursor();
+
+            const updateHoverStates = () => {
+                const hoverables = document.querySelectorAll('a, button, .project-card, .project-filter-btn');
+                hoverables.forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('liquid-glass-hover'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('liquid-glass-hover'));
+                });
+            };
+            updateHoverStates();
+            window.addEventListener('load', updateHoverStates);
+        }
+
+        /* Efek Tilt Parallax 3D Bingkai Video Utama */
+        const parallaxFrame = document.getElementById('parallax-frame');
+        if (parallaxFrame && window.innerWidth >= 1024) {
+            document.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 45;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 45;
+                parallaxFrame.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            });
+
+            document.addEventListener('mouseleave', () => {
+                parallaxFrame.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            });
+        }
+
+        /* Transisi Navbar Kaca saat Digulir */
+        const navbar = document.getElementById('navbar');
+        function updateNavbarStyle() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/80', 'dark:bg-[#0A0A0A]/80', 'backdrop-blur-md', 'border-neutral-100', 'dark:border-neutral-800/80');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('bg-white/80', 'dark:bg-[#0A0A0A]/80', 'backdrop-blur-md', 'border-neutral-100', 'dark:border-neutral-800/80');
+                navbar.classList.add('border-transparent');
+            }
+        }
+        window.addEventListener('scroll', updateNavbarStyle);
+        updateNavbarStyle();
+
+        /* Mekanisme Scroll Reveal */
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('reveal-visible');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        /* Filter Kategori Proyek */
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.project-filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-brand', 'dark:bg-white', 'text-white', 'dark:text-brand', 'border-brand', 'dark:border-white');
+                btn.classList.add('bg-white', 'dark:bg-neutral-900', 'text-neutral-500', 'dark:text-neutral-400', 'border-neutral-200', 'dark:border-neutral-800');
+            });
+
+            event.target.classList.remove('bg-white', 'dark:bg-neutral-900', 'text-neutral-500', 'dark:text-neutral-400', 'border-neutral-200', 'dark:border-neutral-800');
+            event.target.classList.add('bg-brand', 'dark:bg-white', 'text-white', 'dark:text-brand', 'border-brand', 'dark:border-white');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                    setTimeout(() => card.style.opacity = '1', 50);
+                } else {
+                    card.style.opacity = '0';
+                    setTimeout(() => card.style.display = 'none', 300);
+                }
+            });
+        }
+
+        /* Animasi Penghitung Angka Statistik (Counters) */
+        const stats = document.querySelectorAll('.animate-num');
+        let countStarted = false;
+
+        const startCount = () => {
+            stats.forEach(stat => {
+                const target = +stat.getAttribute('data-target');
+                let count = 0;
+                const speed = target / 50;
+
+                const updateCount = () => {
+                    if (count < target) {
+                        count += speed;
+                        stat.innerText = Math.ceil(count);
+                        setTimeout(updateCount, 25);
+                    } else {
+                        stat.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        const statsSection = document.querySelector('section[class*="border-y"]');
+        if (statsSection) {
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !countStarted) {
+                    countStarted = true;
+                    startCount();
+                }
+            }, { threshold: 0.5 });
+            observer.observe(statsSection);
+        }
+
+        /* Modal Detail Proyek */
+        const modal = document.getElementById('project-modal');
+        const modalBody = document.getElementById('modal-body-content');
+
+        function openModalByKey(key) {
+            const dict = translations[currentLang] || translations.id;
+            const title = dict[`${key}_title`] || '';
+            const description = dict[`${key}_modal`] || '';
+            openModal(title, description, key);
+        }
+
+        function openModal(title, description, code) {
+            const dict = translations[currentLang] || translations.id;
+            modalBody.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 bg-accent/10 text-accent text-[10px] font-bold rounded-md uppercase">${dict.modal_badge}</span>
+                </div>
+                <h3 class="text-xl font-bold text-brand dark:text-white mt-1">${title}</h3>
+                <p class="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed font-light">${description}</p>
+                <div class="mt-4 flex gap-2">
+                    <button onclick="closeModal()" class="w-full py-2.5 text-center text-xs font-semibold bg-neutral-900 dark:bg-white text-white dark:text-brand rounded-xl hover:bg-brand dark:hover:bg-neutral-200 transition-colors">${dict.modal_close}</button>
+                </div>
+            `;
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.children[0].classList.remove('scale-95');
+            modal.children[0].classList.add('scale-100');
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.children[0].classList.remove('scale-100');
+            modal.children[0].classList.add('scale-95');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
